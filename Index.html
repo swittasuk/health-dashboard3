@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Health Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#182230;--muted:#687586;--line:#e7edf3;--green:#159b75;--blue:#4786d8;--orange:#e99a42}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1120px;margin:34px auto;padding:0 20px}.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}
+h1{font-size:clamp(25px,4vw,34px);margin:0 0 6px}.sub{color:var(--muted);font-size:14px}.tag{background:#e5f5ef;color:#137d60;padding:8px 12px;border-radius:20px;font-size:13px;font-weight:650}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 5px 20px #24364b08}
+.kpi-label{font-size:13px;color:var(--muted)}.kpi{font-size:30px;font-weight:750;letter-spacing:-1px;margin:8px 0 4px}.hint{font-size:12px;color:var(--muted)}
+.section{margin-top:22px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}.section-head h2{font-size:18px;margin:0}.charts{display:grid;grid-template-columns:1fr 1fr;gap:15px}.chartbox{height:280px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px;font-weight:650;background:#fafbfd}tbody tr:last-child td{border-bottom:0}.activity{font-weight:650}.pill{display:inline-block;padding:5px 9px;border-radius:20px;font-size:12px;background:#e9f5f1;color:#137d60}.rest{background:#f0f2f5;color:#687586}
+.note{margin-top:16px;color:var(--muted);font-size:12px;line-height:1.6}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}.chartbox{height:250px}.top{align-items:flex-start;flex-direction:column}}
+@media(max-width:460px){.wrap{padding:0 12px;margin:22px auto}.card{padding:15px}.kpi{font-size:25px}table{font-size:12px}th,td{padding:11px 6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><h1>สุขภาพของฉัน</h1><div class="sub">Personal Health Dashboard · สรุป 7–13 กันยายน</div></div>
+    <div class="tag">น้ำหนักตัว 85 กก.</div>
+  </header>
+
+  <section class="grid" aria-label="สรุปตัวชี้วัดสุขภาพ">
+    <article class="card"><div class="kpi-label">วันที่ออกกำลังกาย</div><div class="kpi">4 <small style="font-size:16px">/ 7 วัน</small></div><div class="hint">เป้าหมาย 5 วันต่อสัปดาห์</div></article>
+    <article class="card"><div class="kpi-label">เวลาออกกำลังกายรวม</div><div class="kpi">110 <small style="font-size:16px">นาที</small></div><div class="hint">1 ชั่วโมง 50 นาที</div></article>
+    <article class="card"><div class="kpi-label">ชั่วโมงนอนเฉลี่ย</div><div class="kpi">6.89 <small style="font-size:16px">ชม.</small></div><div class="hint">เกณฑ์ผู้ใหญ่ทั่วไป 7–9 ชม./คืน</div></article>
+    <article class="card"><div class="kpi-label">น้ำดื่มเฉลี่ย</div><div class="kpi">1.73 <small style="font-size:16px">ลิตร</small></div><div class="hint">เฉลี่ยต่อวัน</div></article>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>แนวโน้มสุขภาพ 7 วัน</h2><span class="sub">ชั่วโมงนอนและน้ำดื่ม</span></div>
+    <div class="charts">
+      <article class="card"><div class="section-head"><h2>ชั่วโมงนอน</h2><span class="sub">ชั่วโมง/คืน</span></div><div class="chartbox"><canvas id="sleepChart"></canvas></div></article>
+      <article class="card"><div class="section-head"><h2>ปริมาณน้ำดื่ม</h2><span class="sub">ลิตร/วัน</span></div><div class="chartbox"><canvas id="waterChart"></canvas></div></article>
+    </div>
+  </section>
+
+  <section class="section card">
+    <div class="section-head"><h2>กิจกรรมรายวัน</h2><span class="sub">7–13 ก.ย.</span></div>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>วันที่</th><th>กิจกรรม</th><th>เวลาที่ออกกำลัง</th><th>นอน</th><th>น้ำดื่ม</th></tr></thead>
+      <tbody>
+        <tr><td>7 ก.ย. จันทร์</td><td class="activity">วิ่ง</td><td>30 นาที</td><td>7.2 ชม.</td><td>1.8 ลิตร</td></tr>
+        <tr><td>8 ก.ย. อังคาร</td><td class="activity">ปั่นจักรยาน</td><td>45 นาที</td><td>6.5 ชม.</td><td>1.5 ลิตร</td></tr>
+        <tr><td>9 ก.ย. พุธ</td><td><span class="pill rest">พัก</span></td><td>—</td><td>7.5 ชม.</td><td>1.8 ลิตร</td></tr>
+        <tr><td>10 ก.ย. พฤหัสบดี</td><td class="activity">วิ่ง</td><td>20 นาที</td><td>6.5 ชม.</td><td>1.5 ลิตร</td></tr>
+        <tr><td>11 ก.ย. ศุกร์</td><td class="activity">วิ่ง</td><td>15 นาที</td><td>7.0 ชม.</td><td>1.6 ลิตร</td></tr>
+        <tr><td>12 ก.ย. เสาร์</td><td><span class="pill rest">พัก</span></td><td>—</td><td>6.5 ชม.</td><td>2.0 ลิตร</td></tr>
+        <tr><td>13 ก.ย. อาทิตย์</td><td><span class="pill rest">พัก</span></td><td>—</td><td>7.0 ชม.</td><td>1.9 ลิตร</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <p class="note">หมายเหตุ: ตัวเลขสรุปคำนวณจากข้อมูลที่ให้มาโดยตรง ปริมาณน้ำที่เหมาะสมแตกต่างกันตามอากาศ กิจกรรม เหงื่อ และภาวะสุขภาพ ควรใช้ความกระหายและสีปัสสาวะประกอบการประเมิน ไม่ใช่ยึดเป้าหมายเดียวสำหรับทุกคน</p>
+</div>
+<script>
+const labels=['7 ก.ย.','8 ก.ย.','9 ก.ย.','10 ก.ย.','11 ก.ย.','12 ก.ย.','13 ก.ย.'];
+const common={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#182230',padding:10}},scales:{x:{grid:{display:false},ticks:{color:'#687586'}},y:{beginAtZero:false,grid:{color:'#edf1f5'},ticks:{color:'#687586'}}}};
+new Chart(document.getElementById('sleepChart'),{type:'line',data:{labels,datasets:[{data:[7.2,6.5,7.5,6.5,7,6.5,7],borderColor:'#4786d8',backgroundColor:'#4786d822',fill:true,tension:.35,pointRadius:4,pointBackgroundColor:'#4786d8'}]},options:{...common,scales:{...common.scales,y:{...common.scales.y,min:5.5,max:8,ticks:{stepSize:.5}}}}});
+new Chart(document.getElementById('waterChart'),{type:'bar',data:{labels,datasets:[{data:[1.8,1.5,1.8,1.5,1.6,2,1.9],backgroundColor:'#159b75bb',borderRadius:7,maxBarThickness:32}]},options:{...common,scales:{...common.scales,y:{...common.scales.y,min:0,max:2.5,ticks:{stepSize:.5}}}}});
+</script>
+</body>
+</html>
